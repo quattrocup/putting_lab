@@ -9,7 +9,7 @@
 <nav class="tabs"><button class="tab active" data-tab="practice">Practice</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="history">History</button></nav>
 <section id="practice" class="page">
 <div class="panel"><div class="row between"><div><h2>Choose your practice mode</h2><p class="sub" style="margin:3px 0 0">Each mode has its own rules and finish line.</p></div><span class="tag" id="state">READY</span></div>
-<div class="modegrid" style="margin-top:13px"><div class="field"><label>PRACTICE MODE</label><select id="mode"><option value="free">Free Practice</option><option value="block">Block Practice</option><option value="random">Randomized Practice</option><option value="ladder">Distance Ladder</option><option value="pressure">Pressure</option></select></div><button class="btn primary" id="start">▶ Start session</button></div>
+<div class="modegrid" style="margin-top:13px"><div class="field"><label>PRACTICE MODE</label><select id="mode"><option value="free">Free Practice</option><option value="block">Block Practice</option><option value="random">Randomized Practice</option><option value="ladder">Distance Ladder</option><option value="pressure">Pressure</option></select></div><button class="btn primary" id="start">▶ Start session</button></div><div class="row between" style="margin-top:11px"><span class="sub" style="margin:0">Keep iPhone screen awake during practice</span><button class="btn ghost" id="wakeToggle" aria-pressed="false">☼ Keep awake: Off</button></div><p class="sub" id="wakeStatus" style="margin:5px 0 0">Uses your browser’s screen-wake feature when supported.</p>
 <div id="config" class="field hidden" style="margin-top:11px"><label id="configLabel">BLOCK DISTANCE</label><select id="blockDistance"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
 <div class="desc" id="description">Choose any hole and any distance for each putt. You control every assignment.</div></div>
 <div class="panel hidden" id="sessionPanel"><div class="row between"><div><h2 id="sessionTitle">Free Practice</h2><p class="sub" id="sessionDesc" style="margin:3px 0 0"></p></div><button class="btn ghost" id="newSession">＋ New</button></div>
@@ -25,14 +25,14 @@
 <div class="panel hidden" id="complete"><h2 id="completeTitle">Session complete</h2><p id="completeText" class="sub"></p><button class="btn primary" id="another">Start another session</button></div>
 </section>
 <section id="analytics" class="page hidden"><div class="panel"><h2>Putting performance</h2><p class="sub">All saved practice sessions.</p><div class="stats"><div class="stat"><b id="totalP">0</b><span>TOTAL PUTTS</span></div><div class="stat"><b id="totalM">0</b><span>MADE</span></div><div class="stat"><b id="totalRate">—</b><span>MAKE RATE</span></div></div></div>
-<div class="panel"><h2>Putting miss profile</h2><p class="sub">Directional distribution of missed putts. Counts and percentages are shown relative to all misses.</p><div class="misschart" id="missChart"></div></div>
+<div class="panel"><h2>Putt performance</h2><p class="sub">Makes in the center; directional misses around the outside.</p><div class="misschart" id="missChart"></div></div>
 <div class="panel"><h2>Make rate by distance</h2><div id="distanceStats"></div></div><div class="panel"><h2>Make rate by target</h2><div id="targetStats"></div></div></section>
 <section id="history" class="page hidden"><div class="panel"><div class="row between"><div><h2>Session history</h2><p class="sub">Saved locally in this browser.</p></div><button class="btn" id="export">Export CSV</button></div><div id="historyList"></div><button class="btn ghost" id="backup" style="margin-top:12px">Backup JSON</button></div></section>
 <footer>PUTTING LAB · V3 · DATA SAVED IN THIS BROWSER</footer></div><div class="toast" id="toast"></div>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='puttingLabV3';
-let db=load(),session=null,mode='free',target='center',distance=5,seq=[],index=0,streak=0,bestStreak=0,pressureDone=false;
+let db=load(),session=null,mode='free',target='center',distance=5,seq=[],index=0,streak=0,bestStreak=0,pressureDone=false,wakeLock=null,wakeWanted=false;
 const desc={
 free:'Manually choose any target hole and any distance from 3–7 feet for every putt. No sequence or required number of putts.',
 block:'Choose one distance. Hit 10 putts to the CENTER hole from that exact distance. Same target, same distance, ten repetitions.',
@@ -75,13 +75,40 @@ $('#start').onclick=start;$('#newSession').onclick=()=>{if(session?.putts.length
 $('#another').onclick=()=>{ $('#complete').classList.add('hidden');start() };
 $('#undo').onclick=()=>{if(!session?.putts.length)return;let gone=session.putts.pop();if(mode==='pressure'){streak=session.putts.reduce((s,p)=>p.result==='Made'?s+1:0,0);pressureDone=false;$('#finish').disabled=true;$('#state').textContent='IN SESSION';$('#taskLabel').textContent='ASSIGNED PUTT';$('#taskSub').textContent='Undo recorded. Continue your nine-putt streak.'}else if(mode!=='free'){index=Math.max(0,index-1);let t=seq[index];target=t.target;distance=t.distance;$('#finish').disabled=true;$('#taskLabel').textContent='ASSIGNED PUTT';$('#taskSub').textContent=`Putt ${index+1} of ${seq.length}`}updateTask();renderProgress()};
 $$('[data-target]').forEach(b=>b.onclick=()=>{if(mode==='free'&&session){target=b.dataset.target;updateTask()}});
+async function requestWakeLock(){
+ if(!wakeWanted)return;
+ if(!('wakeLock' in navigator)){$('#wakeStatus').textContent='This browser does not support screen wake lock. Set Auto-Lock to Never in iPhone Settings while practicing.';return}
+ try{wakeLock=await navigator.wakeLock.request('screen');$('#wakeToggle').textContent='☼ Keep awake: On';$('#wakeToggle').setAttribute('aria-pressed','true');$('#wakeStatus').textContent='Screen will stay awake while this page is visible.';wakeLock.addEventListener('release',()=>{wakeLock=null;if(wakeWanted){$('#wakeStatus').textContent='Wake lock released by the browser. It will retry when you return to this page.';}})}
+ catch(e){$('#wakeStatus').textContent='Could not keep the screen awake. Check Safari permissions or use iPhone Auto-Lock settings.'}
+}
+function releaseWakeLock(){if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
+$('#wakeToggle').onclick=async()=>{wakeWanted=!wakeWanted;if(wakeWanted){await requestWakeLock()}else{releaseWakeLock();$('#wakeToggle').textContent='☼ Keep awake: Off';$('#wakeToggle').setAttribute('aria-pressed','false');$('#wakeStatus').textContent='Screen wake lock is off.'}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWanted)requestWakeLock();else if(document.visibilityState!=='visible')releaseWakeLock()});
 function initDistances(){$('#distanceChoices').innerHTML=[3,4,5,6,7].map(d=>`<button class="choice${d===5?' sel':''}" data-distance="${d}">${d}′</button>`).join('');$$('[data-distance]').forEach(b=>b.onclick=()=>{if(mode==='free'&&session){distance=Number(b.dataset.distance);updateTask()}})}
 function all(){return db.sessions.flatMap(s=>s.putts)}
-function radialChart(p){let miss=p.filter(x=>x.result!=='Made'),c={Long:0,Right:0,Short:0,Left:0};miss.forEach(x=>{if(c[x.result]!==undefined)c[x.result]++});let n=miss.length,dirs=[{k:'Long',x:250,y:33,anchor:'middle',a:-135,b:-45},{k:'Right',x:460,y:250,anchor:'start',a:-45,b:45},{k:'Short',x:250,y:467,anchor:'middle',a:45,b:135},{k:'Left',x:40,y:250,anchor:'end',a:135,b:225}];
- const polar=(r,a)=>[250+r*Math.cos(a*Math.PI/180),250+r*Math.sin(a*Math.PI/180)];
- let wedges=dirs.map(d=>{let share=n?c[d.k]/n:0;let r=65+share*65;let [x1,y1]=polar(82,d.a),[x2,y2]=polar(r,d.a),[x3,y3]=polar(r,d.b),[x4,y4]=polar(82,d.b);return `<path d="M${x1},${y1} L${x2},${y2} A${r},${r} 0 0 1 ${x3},${y3} L${x4},${y4} A82,82 0 0 0 ${x1},${y1}Z" fill="${share?'#e87979':'#e9ecea'}" opacity="${share?'.45':'.75'}"/>`}).join('');
- let labels=dirs.map(d=>{let val=c[d.k],pc=n?Math.round(val/n*100):0;return `<text class="chartnum" x="${d.x}" y="${d.y-8}" text-anchor="${d.anchor}" fill="${val?'#df6d6d':'#62686d'}">${val}</text><text class="chartlabel" x="${d.x}" y="${d.y+22}" text-anchor="${d.anchor}">${d.k} (${pc}%)</text>`}).join('');
- return `<svg viewBox="0 0 500 510" role="img" aria-label="Putting miss direction distribution">${wedges}<circle cx="250" cy="250" r="82" fill="#fff" stroke="#eceeed" stroke-width="7"/><circle cx="250" cy="250" r="27" fill="#101812"/><circle cx="250" cy="250" r="18" fill="#243c2d"/>${labels}<text x="250" y="244" text-anchor="middle" class="chartcenter">${n}</text><text x="250" y="270" text-anchor="middle" class="chartsub">MISSES</text></svg><p class="sub" style="text-align:center;margin:0">Directional miss count · percentages of all misses (${n} total)</p>`}
+function radialChart(p){
+ let makes=p.filter(x=>x.result==='Made').length;
+ let miss=p.filter(x=>x.result!=='Made'),c={Long:0,Right:0,Short:0,Left:0};
+ miss.forEach(x=>{if(c[x.result]!==undefined)c[x.result]++});
+ let n=miss.length, pct=k=>n?Math.round(c[k]/n*100):0;
+ // A balanced four-direction layout with ample label room. Center is total makes.
+ return `<svg viewBox="0 0 620 470" role="img" aria-label="${makes} makes and ${n} directional misses">
+ <defs><filter id="soft"><feGaussianBlur stdDeviation="2"/></filter></defs>
+ <circle cx="310" cy="236" r="112" fill="#f1f3f1" opacity=".12"/>
+ <circle cx="310" cy="236" r="94" fill="#f8fbf8" stroke="#dce5de" stroke-width="8"/>
+ <circle cx="310" cy="236" r="70" fill="#e8f1e9"/>
+ <text x="310" y="229" text-anchor="middle" font-size="46" font-weight="850" fill="#205b38">${makes}</text>
+ <text x="310" y="260" text-anchor="middle" font-size="19" font-weight="800" fill="#205b38">MAKES</text>
+ <g fill="#9f5555" font-weight="800" text-anchor="middle">
+ <text x="310" y="47" font-size="30">${c.Long}</text><text x="310" y="75" font-size="20" font-weight="650">LONG · ${pct('Long')}%</text>
+ <text x="540" y="222" font-size="30">${c.Right}</text><text x="540" y="250" font-size="20" font-weight="650">RIGHT · ${pct('Right')}%</text>
+ <text x="310" y="402" font-size="30">${c.Short}</text><text x="310" y="430" font-size="20" font-weight="650">SHORT · ${pct('Short')}%</text>
+ <text x="80" y="222" font-size="30">${c.Left}</text><text x="80" y="250" font-size="20" font-weight="650">LEFT · ${pct('Left')}%</text>
+ </g>
+ <g stroke="#9f5555" stroke-width="2" opacity=".6">
+ <path d="M310 104 V125"/><path d="M430 236 H465"/><path d="M310 348 V372"/><path d="M155 236 H190"/>
+ </g></svg><p class="sub" style="text-align:center;margin:0">Miss percentages are calculated from ${n} total misses.</p>`;
+}
 function barRows(groups){return groups.map(([name,a])=>{let n=a.length,m=a.filter(x=>x.result==='Made').length,v=n?Math.round(m/n*100):0;return `<div style="display:grid;grid-template-columns:58px 1fr 48px;gap:8px;align-items:center;margin:12px 0;font-size:12px"><b>${name}</b><div style="height:8px;background:#0a130e;border-radius:10px;overflow:hidden"><div style="height:100%;width:${v}%;background:linear-gradient(90deg,#51b878,#a4eabd)"></div></div><span>${n?v+'%':'—'}</span></div><div class="sub" style="margin:-8px 0 8px 66px">${n} putts</div>`}).join('')}
 function analytics(){let p=all(),m=p.filter(x=>x.result==='Made').length;$('#totalP').textContent=p.length;$('#totalM').textContent=m;$('#totalRate').textContent=p.length?Math.round(m/p.length*100)+'%':'—';$('#missChart').innerHTML=radialChart(p);$('#distanceStats').innerHTML=barRows([3,4,5,6,7].map(d=>[d+' ft',p.filter(x=>x.distance===d)]));$('#targetStats').innerHTML=barRows(['Left','Center','Right'].map(h=>[h,p.filter(x=>cap(x.target)===h)]))}
 function history(){let a=$('#historyList');a.innerHTML=db.sessions.length?db.sessions.map(s=>`<div class="historyrow"><div><b>${new Date(s.date).toLocaleDateString()} · ${s.mode}</b><small>${s.putts.length} putts${s.mode==='Pressure'&&s.completed?' · 9 in a row':''}</small></div><b>${s.makes}/${s.putts.length}</b></div>`).join(''):'<p class="sub">No saved sessions yet.</p>'}
