@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Putting Lab V3</title>
+<style>
+:root{--bg:#0d1512;--panel:#17221d;--panel2:#213128;--line:#394b40;--txt:#eef5ef;--muted:#a6b5aa;--green:#79d99f;--gold:#f1c56c;--red:#ef7777}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:linear-gradient(150deg,#1a2a20,#0b120f 60%);color:var(--txt);font:15px/1.45 system-ui,Segoe UI,sans-serif}.app{max-width:850px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}.brand{display:flex;gap:10px;align-items:center}.logo{font-size:25px;background:#28533b;padding:9px 12px;border-radius:13px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:900}.head h1{margin:0;font-size:23px}.tag{font-size:11px;color:#c9f3d7;border:1px solid #426d50;background:#203b2a;border-radius:20px;padding:6px 10px}.tabs{display:flex;gap:5px;background:#101a14;border:1px solid var(--line);padding:5px;border-radius:13px;margin-bottom:13px}.tab{flex:1;background:none;border:0;color:var(--muted);padding:10px;border-radius:9px;font-weight:750}.tab.active{background:#2b4b36;color:white}.panel{background:linear-gradient(145deg,var(--panel),#131c17);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px}.panel h2{font-size:16px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 12px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.field label{display:block;font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.7px;margin-bottom:5px}select,input{width:100%;background:#0e1712;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;font:inherit}.btn{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#263b2d;color:var(--txt);font-weight:800}.btn.primary{background:var(--green);border-color:var(--green);color:#102217}.btn.ghost{background:transparent}.btn:disabled{opacity:.35}.modegrid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.desc{background:#1d3024;border:1px solid #365a40;padding:11px 12px;border-radius:11px;color:#d6e9da;font-size:13px;margin-top:11px}.hidden{display:none!important}.task{background:linear-gradient(115deg,#244d34,#172b20);border:1px solid #477552;border-radius:13px;padding:13px;margin:12px 0}.tasklabel{font-size:10px;letter-spacing:1.3px;color:#c4e7ce;font-weight:900}.taskmain{font-size:23px;font-weight:900;margin-top:2px}.tasksub{font-size:11px;color:#c0d9c8;margin-top:3px}.matwrap{background:#0c1711;border:1px solid #31523b;border-radius:14px;padding:9px}.mat{height:290px;max-width:430px;margin:auto;position:relative;clip-path:polygon(29% 0,71% 0,100% 100%,0 100%);background:linear-gradient(180deg,#25834f,#17613b);overflow:hidden}.mat:after{content:"";position:absolute;inset:8px 12%;background:repeating-linear-gradient(180deg,#ffffff09 0 2px,transparent 2px 12px);pointer-events:none}.hole{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);background:#06100a;border:5px solid #23442e;color:#d7e9dc;font-size:9px;font-weight:900}.hole[data-hole=left]{left:32%;top:15%}.hole[data-hole=center]{left:50%;top:8%}.hole[data-hole=right]{left:68%;top:15%}.hole.active{outline:3px solid #c5f6d6;box-shadow:0 0 0 6px #b2efc533,inset 0 3px 6px #000}.ball{position:absolute;z-index:3;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid #dce8e0;box-shadow:0 2px 6px #0009;transform:translate(-50%,-50%);transition:top .25s,left .25s}.matcap{text-align:center;color:#c5dfce;font-size:10px;letter-spacing:.6px;padding-top:7px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 13px}.choices.dist{grid-template-columns:repeat(5,1fr)}.choice{border:1px solid var(--line);background:#15231b;color:var(--txt);border-radius:10px;padding:10px 4px;font-weight:850}.choice.sel{border:2px solid var(--green);background:#244a34}.choice small{display:block;color:var(--muted);font-size:10px;font-weight:500}.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.outcome{background:#1d2d23;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:13px 4px;font-weight:850}.outcome.make{background:#205438;border-color:#468b60}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px}.stat b{font-size:23px;display:block}.stat span{font-size:10px;color:var(--muted)}.progress{height:8px;background:#0a130e;border-radius:20px;overflow:hidden;margin:9px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,#51b878,#a4eabd)}.historyrow{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.historyrow small{display:block;color:var(--muted)}.misschart{max-width:560px;margin:8px auto 0}.misschart svg{width:100%;height:auto;display:block}.chartlabel{font-size:18px;fill:#62686d;font-weight:600}.chartnum{font-size:25px;fill:#62686d;font-weight:800}.chartpct{font-size:15px;fill:#62686d}.chartcenter{font-size:30px;fill:#e16c6c;font-weight:800}.chartsub{font-size:16px;fill:#62686d}.muted{color:var(--muted)}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#eafff0;color:#122218;padding:10px 16px;border-radius:30px;font-size:13px;font-weight:850;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}footer{text-align:center;color:#71847a;font-size:10px;padding:10px}
+@media(max-width:520px){body{padding:11px}.panel{padding:13px}.mat{height:245px}.hole{width:41px;height:41px}.outcomes{grid-template-columns:repeat(2,1fr)}.taskmain{font-size:21px}.chartlabel{font-size:19px}}
+</style></head><body><div class="app">
+<header class="head"><div class="brand"><div class="logo">⛳</div><div><div class="eyebrow">PRACTICE SYSTEM</div><h1>Putting Lab</h1></div></div><span class="tag">V3 · LOCAL SAVE</span></header>
+<nav class="tabs"><button class="tab active" data-tab="practice">Practice</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="history">History</button></nav>
+<section id="practice" class="page">
+<div class="panel"><div class="row between"><div><h2>Choose your practice mode</h2><p class="sub" style="margin:3px 0 0">Each mode has its own rules and finish line.</p></div><span class="tag" id="state">READY</span></div>
+<div class="modegrid" style="margin-top:13px"><div class="field"><label>PRACTICE MODE</label><select id="mode"><option value="free">Free Practice</option><option value="block">Block Practice</option><option value="random">Randomized Practice</option><option value="ladder">Distance Ladder</option><option value="pressure">Pressure</option><option value="eighteen">18-Hole Putting Game</option></select></div><button class="btn primary" id="start">▶ Start session</button></div><div class="row between" style="margin-top:11px"><span class="sub" style="margin:0">Keep iPhone screen awake during practice</span><button class="btn ghost" id="wakeToggle" aria-pressed="false">☼ Keep awake: Off</button></div><p class="sub" id="wakeStatus" style="margin:5px 0 0">Uses your browser’s screen-wake feature when supported.</p>
+<div id="config" class="field hidden" style="margin-top:11px"><label id="configLabel">BLOCK DISTANCE</label><select id="blockDistance"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+<div class="desc" id="description">Choose any hole and any distance for each putt. You control every assignment.</div></div>
+<div class="panel hidden" id="sessionPanel"><div class="row between"><div><h2 id="sessionTitle">Free Practice</h2><p class="sub" id="sessionDesc" style="margin:3px 0 0"></p></div><button class="btn ghost" id="newSession">End session</button></div>
+<div class="task"><div class="tasklabel" id="taskLabel">YOUR PUTT</div><div class="taskmain" id="task">Target: Center / Distance: 5′</div><div class="tasksub" id="taskSub">Choose your putt.</div></div>
+<div class="matwrap"><div class="mat"><button class="hole" data-hole="left">LEFT</button><button class="hole" data-hole="center">CENTER</button><button class="hole" data-hole="right">RIGHT</button><div class="ball" id="ball"></div></div><div class="matcap">HOLES AT FAR END ↑ &nbsp; · &nbsp; BALL START POSITION ↓</div></div>
+<div id="manual" style="margin-top:13px"><b>Choose target</b><div class="choices"><button class="choice" data-target="left">LEFT HOLE</button><button class="choice sel" data-target="center">CENTER HOLE</button><button class="choice" data-target="right">RIGHT HOLE</button></div><b>Choose distance</b><div class="choices dist" id="distanceChoices"></div></div>
+<div id="guided" class="hidden"><p class="sub" style="margin:12px 0 4px">Complete the assigned putt, then record the result. The next assignment appears automatically.</p></div>
+<div id="pressureInfo" class="desc hidden"></div>
+<div style="margin-top:14px"><div class="row between"><b>Record result</b><span class="sub" id="puttLabel" style="margin:0">0 putts</span></div><div class="outcomes"><button class="outcome make" data-result="Made">✓ MADE</button><button class="outcome" data-result="Short">↓ SHORT</button><button class="outcome" data-result="Long">↑ LONG</button><button class="outcome" data-result="Left">← LEFT</button><button class="outcome" data-result="Right">→ RIGHT</button><button class="outcome" data-result="Other">• OTHER</button></div></div>
+<div style="margin-top:14px"><div class="row between"><b>Session progress</b><span class="sub" id="progressLabel" style="margin:0">0 putts</span></div><div class="progress"><div id="progressBar"></div></div><div class="stats"><div class="stat"><b id="putts">0</b><span>TOTAL PUTTS</span></div><div class="stat"><b id="made">0</b><span>MADE</span></div><div class="stat"><b id="streak">0</b><span id="thirdLabel">MAKE RATE</span></div></div></div>
+<div class="row between" style="margin-top:13px"><button class="btn ghost" id="undo" disabled>↶ Undo</button><button class="btn primary" id="finish">Finish & save</button></div>
+</div>
+<div class="panel hidden" id="complete"><h2 id="completeTitle">Session complete</h2><p id="completeText" class="sub"></p><button class="btn primary" id="another">Start another session</button></div>
+</section>
+<section id="analytics" class="page hidden"><div class="panel"><h2>Putting performance</h2><p class="sub">All saved practice sessions.</p><div class="stats"><div class="stat"><b id="totalP">0</b><span>TOTAL PUTTS</span></div><div class="stat"><b id="totalM">0</b><span>MADE</span></div><div class="stat"><b id="totalRate">—</b><span>MAKE RATE</span></div></div></div>
+<div class="panel"><h2>Putt performance</h2><p class="sub">Makes in the center; directional misses around the outside.</p><div class="misschart" id="missChart"></div></div>
+<div class="panel"><h2>Make rate by distance</h2><div id="distanceStats"></div></div><div class="panel"><h2>Make rate by target</h2><div id="targetStats"></div></div>
+<div class="panel"><h2>Performance over time</h2><p class="sub">Daily or weekly make-rate trend across all logged putts.</p><div class="row" style="margin-bottom:10px"><button class="btn" id="trendDaily">Daily</button><button class="btn ghost" id="trendWeekly">Weekly</button></div><div id="trendChart"></div></div>
+<div class="panel"><h2>Best performances by mode</h2><div id="modeBests"></div></div></section>
+<section id="history" class="page hidden"><div class="panel"><div class="row between"><div><h2>Session history</h2><p class="sub">Saved locally in this browser.</p></div><div class="row"><button class="btn" id="export">Export CSV</button><label class="btn" for="csvImport" style="cursor:pointer">Import CSV</label><input id="csvImport" type="file" accept=".csv,text/csv" class="hidden"></div></div>
+<p class="sub">Import your exported Putting Lab CSV or a CSV with columns: date, mode, putt, target, distance_ft, result.</p><div id="importStatus" class="sub"></div><div id="historyList"></div><button class="btn ghost" id="backup" style="margin-top:12px">Backup JSON</button></div></section>
+<dialog id="endDialog" style="max-width:360px;width:calc(100% - 32px);background:#17221d;color:#eef5ef;border:1px solid #394b40;border-radius:17px;padding:20px">
+<h2 style="margin:0 0 8px">End this session?</h2><p class="sub">Save your recorded putts to your history, or discard them.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn primary" id="endSave">Save stats</button><button class="btn" id="endDiscard">Discard</button><button class="btn ghost" id="endCancel">Cancel</button></div></dialog>
+<footer>PUTTING LAB · V3 · DATA SAVED IN THIS BROWSER</footer></div><div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='puttingLabV3';
+let db=load(),session=null,mode='free',target='center',distance=5,seq=[],index=0,streak=0,bestStreak=0,pressureDone=false,wakeLock=null,wakeWanted=false;
+const desc={
+free:'Manually choose any target hole and any distance from 3–7 feet for every putt. No sequence or required number of putts.',
+block:'Choose one distance. Hit 10 putts to the CENTER hole from that exact distance. Same target, same distance, ten repetitions.',
+random:'12 putts. Before each attempt, the app randomly assigns one of three holes and a distance from 3–7 feet. No predictable sequence.',
+ladder:'15 putts. Complete CENTER at 3, 4, 5, 6, 7 feet; then LEFT at 3, 4, 5, 6, 7; then RIGHT at 3, 4, 5, 6, 7.',
+pressure:'Make 9 consecutive putts from 5 feet to the CENTER hole. Every miss resets the streak to zero. The challenge ends only when you make nine in a row; total attempts are recorded.',
+eighteen:'Play 18 randomized putting holes. First putts range from 3–7 feet; 3–5 feet are par 1 and 6–7 feet are par 2. Miss and you must hole a 3-foot cleanup putt. Keep putting from 3 feet until holed. Track strokes and score to par.' 
+};
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));return d&&Array.isArray(d.sessions)?d:{sessions:[]}}catch(e){return{sessions:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1500)}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function label(m){return ({free:'Free Practice',block:'Block Practice',random:'Randomized Practice',ladder:'Distance Ladder',pressure:'Pressure',eighteen:'18-Hole Putting Game'})[m]}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeSeq(m){let a=[];if(m==='block')return Array.from({length:10},()=>({target:'center',distance:Number($('#blockDistance').value)}));if(m==='ladder'){['center','left','right'].forEach(h=>[3,4,5,6,7].forEach(d=>a.push({target:h,distance:d})));return a}if(m==='random'){for(let i=0;i<12;i++)a.push({target:['left','center','right'][Math.floor(Math.random()*3)],distance:3+Math.floor(Math.random()*5)});return a}return []}
+function showConfig(){let m=$('#mode').value;$('#description').textContent=desc[m];$('#config').classList.toggle('hidden',m!=='block')}
+$('#mode').onchange=showConfig;
+function updateMat(){let x=target==='left'?32:target==='right'?68:50;$('#ball').style.left=x+'%';$('#ball').style.top=(13+distance*9.2)+'%';$$('.hole').forEach(b=>b.classList.toggle('active',b.dataset.hole===target))}
+function updateTask(){ $('#task').textContent=`Target: ${cap(target)} / Distance: ${distance}′`;updateMat();$$('[data-target]').forEach(b=>b.classList.toggle('sel',b.dataset.target===target));$$('[data-distance]').forEach(b=>b.classList.toggle('sel',Number(b.dataset.distance)===distance))}
+function start(){
+ if(session){$('#endDialog').showModal();return}
+ mode=$('#mode').value;session={id:Date.now(),date:new Date().toISOString(),mode:label(mode),putts:[],completed:false,holes:[]};index=0;streak=0;bestStreak=0;pressureDone=false;seq=makeSeq(mode);
+ if(mode==='eighteen'){seq=Array.from({length:18},(_,i)=>{let d=3+Math.floor(Math.random()*5);return {hole:i+1,target:['left','center','right'][Math.floor(Math.random()*3)],distance:d,par:d>=6?2:1}});session.currentHole=1;session.holeStrokes=0;session.totalStrokes=0;session.scoreToPar=0;}
+ $('#sessionPanel').classList.remove('hidden');$('#complete').classList.add('hidden');$('#sessionTitle').textContent=label(mode);$('#sessionDesc').textContent=desc[mode];$('#taskLabel').textContent=mode==='free'?'YOUR PUTT':'ASSIGNED PUTT';
+ $('#manual').classList.toggle('hidden',mode!=='free');$('#guided').classList.toggle('hidden',mode==='free');$('#pressureInfo').classList.toggle('hidden',mode!=='pressure');
+ if(mode==='free'){target='center';distance=5;$('#taskSub').textContent='Select a target and distance, then record the result.'}
+ else{target=seq[0]?.target||'center';distance=seq[0]?.distance||5;
+ if(mode==='eighteen'){$('#taskLabel').textContent='HOLE 1 · PAR '+seq[0].par;$('#taskSub').textContent='First putt · 1 of 18 holes';}
+ else $('#taskSub').textContent=mode==='pressure'?'Nine consecutive makes required. One miss resets the streak.':`Putt 1 of ${seq.length}`;}
+ if(mode==='eighteen'){$('#pressureInfo').classList.remove('hidden');$('#pressureInfo').textContent='18 HOLES · Par 1 from 3–5 ft, par 2 from 6–7 ft. A miss triggers a 3-foot cleanup putt. Miss the cleanup and try another 3-footer.';$('#thirdLabel').textContent='SCORE TO PAR';$('#streak').textContent='E';$('#finish').disabled=true;}
+ if(mode==='pressure'){$('#pressureInfo').textContent='GOAL: 9 consecutive makes. Starting at 5 feet to the center hole. Any miss resets your streak, but total putts keep accumulating.';$('#thirdLabel').textContent='CURRENT STREAK'}
+ $('#state').textContent='IN SESSION';$('#finish').disabled=(mode==='pressure'||mode==='eighteen');updateTask();renderProgress();toast(label(mode)+' started');
+}
+function advance(){if(mode==='free')return;if(mode==='pressure'){target='center';distance=5;$('#taskSub').textContent='Keep going — nine consecutive makes to finish.';updateTask();return}if(index<seq.length){target=seq[index].target;distance=seq[index].distance;$('#taskSub').textContent=`Putt ${index+1} of ${seq.length}`;updateTask()}else{$('#taskLabel').textContent='DRILL COMPLETE';$('#task').textContent='All assignments completed';$('#taskSub').textContent='Finish and save your session.';$('#finish').disabled=false;toast('Drill complete')}}
+function log(result){
+ if(!session){toast('Start a session first');return}
+ if(session.completed){toast('Session complete');return}
+ if(mode!=='free'&&mode!=='pressure'&&mode!=='eighteen'&&index>=seq.length){toast('Drill complete');return}
+ let item={time:new Date().toISOString(),target,distance,result};
+ if(mode==='eighteen'){
+   let h=seq[index];item.hole=h.hole;item.par=h.par;item.phase=session.holeStrokes===0?'first':'cleanup';
+   session.putts.push(item);session.holeStrokes++;session.totalStrokes++;
+   if(result==='Made'){
+     let strokes=session.holeStrokes;session.holes.push({hole:h.hole,par:h.par,strokes,score:strokes-h.par});
+     session.scoreToPar+=strokes-h.par;session.holeStrokes=0;index++;
+     if(index>=18){session.completed=true;$('#taskLabel').textContent='ROUND COMPLETE';$('#task').textContent=`${session.totalStrokes} strokes · ${session.scoreToPar>0?'+':''}${session.scoreToPar} to par` ;$('#taskSub').textContent='All 18 holes completed. Finish and save your round.';$('#finish').disabled=false;$('#state').textContent='COMPLETED';toast('18-hole round complete')}
+     else{let next=seq[index];target=next.target;distance=next.distance;$('#taskLabel').textContent=`HOLE ${next.hole} · PAR ${next.par}`;$('#task').textContent=`Target: ${cap(target)} / Distance: ${distance}′` ;$('#taskSub').textContent=`First putt · ${index+1} of 18 holes`;}
+   }else{
+     target=h.target;distance=3;$('#taskLabel').textContent=`HOLE ${h.hole} · PAR ${h.par} · CLEANUP`;$('#task').textContent=`Target: ${cap(target)} / Distance: 3′`;$('#taskSub').textContent='Missed the first putt. Make the 3-footer to finish this hole.';
+   }
+   if(!session.completed)updateMat();
+ }else{
+   session.putts.push(item);
+   if(mode==='pressure'){if(result==='Made'){streak++;bestStreak=Math.max(bestStreak,streak);if(streak===9){pressureDone=true;session.completed=true;$('#taskLabel').textContent='PRESSURE TEST PASSED';$('#task').textContent='9 CONSECUTIVE MAKES!';$('#taskSub').textContent=`Completed in ${session.putts.length} total putts.`;$('#finish').disabled=false;$('#state').textContent='COMPLETED';toast('Pressure test passed!')}}else{streak=0;$('#taskSub').textContent='Miss — streak reset. Start again at 0 of 9.'}}
+   else if(mode!=='free'){index++;advance()}else{$('#taskSub').textContent=`Logged ${cap(target)} at ${distance} feet. Choose your next putt.`}
+ }
+ renderProgress();
+}
+$$('[data-result]').forEach(b=>b.onclick=()=>log(b.dataset.result));
+function renderProgress(){
+ if(!session)return;let p=session.putts,m=p.filter(x=>x.result==='Made').length,n=p.length;
+ $('#putts').textContent=n;$('#made').textContent=m;$('#puttLabel').textContent=n+' putts recorded';$('#undo').disabled=!n;
+ if(mode==='pressure'){$('#streak').textContent=streak;$('#progressLabel').textContent=`${streak} / 9 consecutive · ${n} total attempts` ;$('#progressBar').style.width=(streak/9*100)+'%'}
+ else if(mode==='eighteen'){let score=session.scoreToPar||0;$('#streak').textContent=(score>0?'+':'')+score;$('#progressLabel').textContent=`Hole ${Math.min(index+1,18)} / 18 · ${session.totalStrokes||0} strokes`;$('#progressBar').style.width=(index/18*100)+'%';$('#thirdLabel').textContent='SCORE TO PAR'}
+ else{let goal=mode==='free'?0:seq.length;$('#streak').textContent=n?Math.round(m/n*100)+'%':'—';$('#progressLabel').textContent=goal?`${Math.min(n,goal)} / ${goal} putts`:`${n} putts logged` ;$('#progressBar').style.width=goal?Math.min(100,n/goal*100)+'%':'0%';$('#thirdLabel').textContent='MAKE RATE'}
+}
+function saveCurrent(show=true){if(!session||!session.putts.length)return false;session.makes=session.putts.filter(x=>x.result==='Made').length;session.bestStreak=bestStreak;db.sessions.unshift(session);save();session=null;$('#sessionPanel').classList.add('hidden');$('#complete').classList.remove('hidden');let last=db.sessions[0];$('#completeTitle').textContent=last.mode+' saved';$('#completeText').textContent=last.mode==='Pressure'?(last.completed?`Passed in ${last.putts.length} total attempts.`:`Incomplete pressure attempt: ${last.putts.length} putts; best streak ${bestStreak}.`):last.mode==='18-Hole Putting Game'?`${last.totalStrokes} strokes · ${last.scoreToPar>0?'+':''}${last.scoreToPar} to par.`:`${last.makes} made out of ${last.putts.length} putts (${Math.round(last.makes/last.putts.length*100)}%).`;$('#state').textContent='SAVED';if(show)toast('Session saved');return true}
+$('#start').onclick=start;$('#newSession').onclick=()=>$('#endDialog').showModal();
+$('#endCancel').onclick=()=>$('#endDialog').close();
+$('#endSave').onclick=()=>{if(!saveCurrent()){session=null;$('#sessionPanel').classList.add('hidden');$('#state').textContent='READY';toast('No putts to save')}$('#endDialog').close()};
+$('#endDiscard').onclick=()=>{session=null;$('#sessionPanel').classList.add('hidden');$('#complete').classList.add('hidden');$('#state').textContent='READY';$('#endDialog').close();toast('Session discarded')};$('#finish').onclick=()=>{if(mode==='pressure'&&!pressureDone){toast('Pressure is not complete until you make 9 in a row');return}saveCurrent()};
+$('#another').onclick=()=>{ $('#complete').classList.add('hidden');start() };
+$('#undo').onclick=()=>{if(!session?.putts.length)return;let gone=session.putts.pop();session.completed=false;$('#state').textContent='IN SESSION';if(mode==='eighteen'){let lastHole=gone.hole;session.holes=session.holes.filter(h=>h.hole!==lastHole);index=lastHole-1;session.totalStrokes=session.putts.length;session.scoreToPar=session.holes.reduce((a,h)=>a+h.score,0);let sameHole=session.putts.filter(p=>p.hole===lastHole);session.holeStrokes=sameHole.length;let h=seq[index];target=h.target;distance=sameHole.length?3:h.distance;$('#taskLabel').textContent=`HOLE ${h.hole} · PAR ${h.par}${sameHole.length?' · CLEANUP':''}`;$('#taskSub').textContent=sameHole.length?'Undo recorded. Continue the 3-foot cleanup.':`First putt · ${index+1} of 18 holes`;$('#finish').disabled=true}
+ else if(mode==='pressure'){streak=session.putts.reduce((s,p)=>p.result==='Made'?s+1:0,0);pressureDone=false;$('#finish').disabled=true;$('#state').textContent='IN SESSION';$('#taskLabel').textContent='ASSIGNED PUTT';$('#taskSub').textContent='Undo recorded. Continue your nine-putt streak.'}else if(mode!=='free'){index=Math.max(0,index-1);let t=seq[index];target=t.target;distance=t.distance;$('#finish').disabled=true;$('#taskLabel').textContent='ASSIGNED PUTT';$('#taskSub').textContent=`Putt ${index+1} of ${seq.length}`}updateTask();renderProgress()};
+$$('[data-target]').forEach(b=>b.onclick=()=>{if(mode==='free'&&session){target=b.dataset.target;updateTask()}});
+async function requestWakeLock(){
+ if(!wakeWanted)return;
+ if(!('wakeLock' in navigator)){$('#wakeStatus').textContent='This browser does not support screen wake lock. Set Auto-Lock to Never in iPhone Settings while practicing.';return}
+ try{wakeLock=await navigator.wakeLock.request('screen');$('#wakeToggle').textContent='☼ Keep awake: On';$('#wakeToggle').setAttribute('aria-pressed','true');$('#wakeStatus').textContent='Screen will stay awake while this page is visible.';wakeLock.addEventListener('release',()=>{wakeLock=null;if(wakeWanted){$('#wakeStatus').textContent='Wake lock released by the browser. It will retry when you return to this page.';}})}
+ catch(e){$('#wakeStatus').textContent='Could not keep the screen awake. Check Safari permissions or use iPhone Auto-Lock settings.'}
+}
+function releaseWakeLock(){if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
+$('#wakeToggle').onclick=async()=>{wakeWanted=!wakeWanted;if(wakeWanted){await requestWakeLock()}else{releaseWakeLock();$('#wakeToggle').textContent='☼ Keep awake: Off';$('#wakeToggle').setAttribute('aria-pressed','false');$('#wakeStatus').textContent='Screen wake lock is off.'}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWanted)requestWakeLock();else if(document.visibilityState!=='visible')releaseWakeLock()});
+function initDistances(){$('#distanceChoices').innerHTML=[3,4,5,6,7].map(d=>`<button class="choice${d===5?' sel':''}" data-distance="${d}">${d}′</button>`).join('');$$('[data-distance]').forEach(b=>b.onclick=()=>{if(mode==='free'&&session){distance=Number(b.dataset.distance);updateTask()}})}
+function all(){return db.sessions.flatMap(s=>s.putts)}
+function radialChart(p){
+ let total=p.length,makes=p.filter(x=>x.result==='Made').length,rate=total?Math.round(makes/total*100):0;
+ let c={Long:0,Right:0,Short:0,Left:0};p.forEach(x=>{if(c[x.result]!==undefined)c[x.result]++});
+ let pct=k=>total?Math.round(c[k]/total*100):0;
+ return `<svg viewBox="0 0 620 470" role="img" aria-label="${makes} made out of ${total}, ${rate} percent; directional miss percentages of all putts">
+ <circle cx="310" cy="236" r="112" fill="#f1f3f1" opacity=".12"/><circle cx="310" cy="236" r="94" fill="#f8fbf8" stroke="#dce5de" stroke-width="8"/><circle cx="310" cy="236" r="70" fill="#e8f1e9"/>
+ <text x="310" y="220" text-anchor="middle" font-size="43" font-weight="850" fill="#205b38">${rate}%</text><text x="310" y="251" text-anchor="middle" font-size="17" font-weight="800" fill="#205b38">MAKE RATE</text><text x="310" y="274" text-anchor="middle" font-size="13" font-weight="650" fill="#205b38">${makes} / ${total}</text>
+ <g fill="#9f5555" font-weight="800" text-anchor="middle">
+ <text x="310" y="47" font-size="30">${c.Long}</text><text x="310" y="75" font-size="20" font-weight="650">LONG · ${pct('Long')}%</text>
+ <text x="540" y="222" font-size="30">${c.Right}</text><text x="540" y="250" font-size="20" font-weight="650">RIGHT · ${pct('Right')}%</text>
+ <text x="310" y="402" font-size="30">${c.Short}</text><text x="310" y="430" font-size="20" font-weight="650">SHORT · ${pct('Short')}%</text>
+ <text x="80" y="222" font-size="30">${c.Left}</text><text x="80" y="250" font-size="20" font-weight="650">LEFT · ${pct('Left')}%</text>
+ </g><g stroke="#9f5555" stroke-width="2" opacity=".6"><path d="M310 104 V125"/><path d="M430 236 H465"/><path d="M310 348 V372"/><path d="M155 236 H190"/></g></svg>
+ <p class="sub" style="text-align:center;margin:0">Directional miss percentages are of all ${total} putts, not just misses.</p>`;
+}
+function barRows(groups){return groups.map(([name,a])=>{let n=a.length,m=a.filter(x=>x.result==='Made').length,v=n?Math.round(m/n*100):0;return `<div style="display:grid;grid-template-columns:58px 1fr 48px;gap:8px;align-items:center;margin:12px 0;font-size:12px"><b>${name}</b><div style="height:8px;background:#0a130e;border-radius:10px;overflow:hidden"><div style="height:100%;width:${v}%;background:linear-gradient(90deg,#51b878,#a4eabd)"></div></div><span>${n?v+'%':'—'}</span></div><div class="sub" style="margin:-8px 0 8px 66px">${n} putts</div>`}).join('')}
+let trendMode='daily';
+function trendSvg(){
+ let p=all(),map=new Map();p.forEach(x=>{let d=new Date(x.time||Date.now());let key;if(trendMode==='weekly'){let day=new Date(d);day.setDate(day.getDate()-((day.getDay()+6)%7));key=day.toISOString().slice(0,10)}else key=d.toISOString().slice(0,10);if(!map.has(key))map.set(key,{n:0,m:0});let v=map.get(key);v.n++;if(x.result==='Made')v.m++});
+ let rows=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-14);if(!rows.length)return '<p class="sub">Log or import sessions to see trends.</p>';
+ let pts=rows.map((r,i)=>({x:35+i*(530/Math.max(1,rows.length-1)),y:165-(r[1].m/r[1].n)*125,rate:Math.round(r[1].m/r[1].n*100),label:r[0].slice(5),n:r[1].n}));
+ return `<svg viewBox="0 0 600 220" style="width:100%;height:auto"><path d="M35 40H565 M35 102H565 M35 165H565" stroke="#526458" stroke-dasharray="3 5" fill="none"/><polyline points="${pts.map(q=>q.x+','+q.y).join(' ')}" fill="none" stroke="#79d99f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q.x}" cy="${q.y}" r="5" fill="#b7f0c9"/><text x="${q.x}" y="${q.y-10}" fill="#dceee1" font-size="11" text-anchor="middle">${q.rate}%</text><text x="${q.x}" y="190" fill="#a6b5aa" font-size="10" text-anchor="middle">${q.label}</text>`).join('')}</svg><p class="sub">${rows.length} ${trendMode==='weekly'?'weeks':'days'} · latest ${pts[pts.length-1].rate}% (${pts[pts.length-1].n} putts)</p>`;
+}
+function analytics(){
+ let p=all(),m=p.filter(x=>x.result==='Made').length;
+ $('#totalP').textContent=p.length;$('#totalM').textContent=m;$('#totalRate').textContent=p.length?Math.round(m/p.length*100)+'%':'—';
+ $('#missChart').innerHTML=radialChart(p);$('#distanceStats').innerHTML=barRows([3,4,5,6,7].map(d=>[d+' ft',p.filter(x=>x.distance===d)]));$('#targetStats').innerHTML=barRows(['Left','Center','Right'].map(h=>[h,p.filter(x=>cap(x.target)===h)]));
+ $('#trendChart').innerHTML=trendSvg();
+ let pressure=db.sessions.filter(s=>s.mode==='Pressure'&&s.completed).sort((a,b)=>a.putts.length-b.putts.length)[0];
+ let block=db.sessions.filter(s=>s.mode==='Block Practice'&&s.putts.length>=10).sort((a,b)=>{let ar=a.makes/a.putts.length,br=b.makes/b.putts.length;return br-ar||a.putts.length-b.putts.length})[0];
+ let eighteen=db.sessions.filter(s=>s.mode==='18-Hole Putting Game'&&s.completed).sort((a,b)=>a.scoreToPar-b.scoreToPar||a.totalStrokes-b.totalStrokes)[0];
+ $('#modeBests').innerHTML=`<div class="historyrow"><div><b>Pressure · Fastest 9 in a row</b><small>${pressure?new Date(pressure.date).toLocaleDateString()+' · '+pressure.putts.length+' total putts':'No completed pressure tests yet'}</small></div><b>${pressure?pressure.putts.length+' putts':'—'}</b></div>
+ <div class="historyrow"><div><b>Block Practice · Best session</b><small>${block?new Date(block.date).toLocaleDateString()+' · '+block.makes+'/'+block.putts.length+' made':'No block sessions yet'}</small></div><b>${block?Math.round(block.makes/block.putts.length*100)+'%':'—'}</b></div>
+ <div class="historyrow"><div><b>18-Hole Game · Best round</b><small>${eighteen?new Date(eighteen.date).toLocaleDateString()+' · '+eighteen.totalStrokes+' strokes':'No completed rounds yet'}</small></div><b>${eighteen?(eighteen.scoreToPar>0?'+':'')+eighteen.scoreToPar:'—'}</b></div>`;
+}
+$('#trendDaily').onclick=()=>{trendMode='daily';$('#trendDaily').className='btn';$('#trendWeekly').className='btn ghost';$('#trendChart').innerHTML=trendSvg()};
+$('#trendWeekly').onclick=()=>{trendMode='weekly';$('#trendWeekly').className='btn';$('#trendDaily').className='btn ghost';$('#trendChart').innerHTML=trendSvg()};
+function history(){let a=$('#historyList');a.innerHTML=db.sessions.length?db.sessions.map(s=>`<div class="historyrow"><div><b>${new Date(s.date).toLocaleDateString()} · ${s.mode}</b><small>${s.putts.length} putts${s.mode==='Pressure'&&s.completed?' · 9 in a row':''}</small></div><b>${s.makes}/${s.putts.length}</b></div>`).join(''):'<p class="sub">No saved sessions yet.</p>'}
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='analytics')analytics();if(b.dataset.tab==='history')history()});
+$('#export').onclick=()=>{let rows=[['session_id','date','mode','putt','target','distance_ft','result','hole','par','phase']];db.sessions.forEach(s=>s.putts.forEach((p,i)=>rows.push([s.id||s.date,s.date,s.mode,i+1,p.target,p.distance,p.result,p.hole||'',p.par||'',p.phase||''])));let blob=new Blob([rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='putting-lab.csv';a.click();URL.revokeObjectURL(a.href)};
+function parseCSV(text){
+ let rows=[],row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){let ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){field+='"';i++}else if(ch==='"')quoted=false;else field+=ch}
+ else if(ch==='"')quoted=true;else if(ch===','){row.push(field);field=''}else if(ch==='\n'){row.push(field);rows.push(row);row=[];field=''}else if(ch!=='\r')field+=ch}
+ if(field.length||row.length){row.push(field);rows.push(row)}return rows;
+}
+$('#csvImport').onchange=async ev=>{
+ let f=ev.target.files[0];if(!f)return;try{
+ let rows=parseCSV(await f.text());if(rows.length<2)throw Error('CSV has no data rows');
+ let heads=rows.shift().map(x=>x.trim().toLowerCase()),col=n=>heads.indexOf(n);
+ ['date','mode','target','distance_ft','result'].forEach(n=>{if(col(n)<0)throw Error('Missing required column: '+n)});
+ let grouped=new Map(),added=0;
+ rows.forEach(r=>{if(!r.length||!r.some(x=>x.trim()))return;let date=r[col('date')]||new Date().toISOString(),modeName=r[col('mode')]||'Imported Practice',sid=col('session_id')>=0?r[col('session_id')]:date+'|'+modeName;
+ let key=sid+'|'+date+'|'+modeName;if(!grouped.has(key))grouped.set(key,{id:'imp-'+key,date,mode:modeName,putts:[],completed:false,imported:true});
+ let targetName=(r[col('target')]||'center').toLowerCase(),distanceNum=Number(r[col('distance_ft')]),resultName=(r[col('result')]||'Other').trim();
+ let putt={time:date,target:targetName,distance:distanceNum,result:cap(resultName.toLowerCase()),hole:col('hole')>=0?Number(r[col('hole')])||undefined:undefined,par:col('par')>=0?Number(r[col('par')])||undefined:undefined,phase:col('phase')>=0?r[col('phase')]:undefined};
+ if(!['Made','Short','Long','Left','Right','Other'].includes(putt.result))putt.result='Other';
+ grouped.get(key).putts.push(putt);added++;
+ });
+ let imported=[...grouped.values()];imported.forEach(s=>{s.makes=s.putts.filter(p=>p.result==='Made').length;s.totalStrokes=s.putts.length;s.bestStreak=s.putts.reduce((v,p)=>p.result==='Made'?v+1:0,0);if(s.mode==='Pressure'){let run=0,best=0;s.putts.forEach(p=>{run=p.result==='Made'?run+1:0;best=Math.max(best,run)});s.bestStreak=best;s.completed=best>=9;}else if(s.mode==='18-Hole Putting Game'){let byHole=new Map();s.putts.forEach(p=>{if(p.hole){if(!byHole.has(p.hole))byHole.set(p.hole,[]);byHole.get(p.hole).push(p)}});s.holes=[...byHole.entries()].map(([hole,ps])=>({hole,par:ps[0].par||1,strokes:ps.length,score:ps.length-(ps[0].par||1)})).filter(h=>{let hp=byHole.get(h.hole);return hp.some(p=>p.result==='Made')});s.scoreToPar=s.holes.reduce((a,h)=>a+h.score,0);s.completed=s.holes.length===18;}else s.completed=false;});
+ let existing=new Set(db.sessions.map(s=>String(s.id)));let fresh=imported.filter(s=>!existing.has(String(s.id)));db.sessions.push(...fresh);db.sessions.sort((a,b)=>new Date(b.date)-new Date(a.date));save();history();analytics();$('#importStatus').textContent=`Imported ${added} putts across ${fresh.length} sessions. Existing matching session IDs were skipped.`;toast('CSV import complete');
+ }catch(e){$('#importStatus').textContent='Import failed: '+e.message}finally{ev.target.value=''}
+};
+$('#backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='putting-lab-backup.json';a.click();URL.revokeObjectURL(u)};
+initDistances();showConfig();analytics();history();
+})();
+</script></body></html>

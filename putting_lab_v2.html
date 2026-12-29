@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a18"><title>Putting Lab</title>
+<style>
+:root{--bg:#0d1513;--panel:#17221f;--panel2:#20302a;--line:#354941;--txt:#edf5ef;--muted:#a2b2a9;--green:#71d69d;--green2:#baf2d0;--red:#ff9292;--gold:#f1c56c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#17251f,#0b1210 55%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px 28px}.app{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:#28543d;display:grid;place-items:center;font-size:23px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--green);font-weight:900}.brand h1{margin:0;font-size:22px}.pill,.tag{font-size:11px;color:var(--green2);background:#234432;border:1px solid #37674b;border-radius:99px;padding:5px 9px}.tabs{display:flex;gap:5px;background:#111b17;border:1px solid var(--line);padding:5px;border-radius:14px;margin-bottom:14px}.tab{flex:1;border:0;background:none;color:var(--muted);padding:10px 4px;border-radius:10px;font-weight:750}.tab.active{background:#294b39;color:#f0fff5}.panel{background:linear-gradient(145deg,var(--panel),#141e1a);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 10px 28px #0002}.panel h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 12px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.btn{border:1px solid var(--line);border-radius:11px;background:#263a30;color:var(--txt);font-weight:750;padding:11px 14px}.btn.primary{background:var(--green);border-color:var(--green);color:#102219}.btn.ghost{background:transparent}.btn.small{font-size:12px;padding:8px 10px}.btn:disabled{opacity:.35}.field label{display:block;font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--muted);margin-bottom:5px}select,input{width:100%;background:#0e1814;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}.modegrid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.mode-desc{background:#1b3025;border:1px solid #345c43;border-radius:12px;padding:12px;margin-top:11px;font-size:13px;color:#d9eee0}.hidden{display:none!important}.matwrap{background:#0d1813;border:1px solid #31513f;border-radius:15px;padding:10px}.mat{height:280px;max-width:420px;margin:auto;position:relative;clip-path:polygon(29% 0,71% 0,100% 100%,0 100%);background:linear-gradient(180deg,#23834f,#17623c);overflow:hidden}.mat:after{content:"";position:absolute;inset:8px 12%;background:repeating-linear-gradient(180deg,#ffffff08 0 2px,transparent 2px 12px);pointer-events:none}.hole{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;background:#06100b;border:5px solid #163622;box-shadow:inset 0 3px 7px #000;transform:translate(-50%,-50%);display:grid;place-items:center;color:#cfe8d8;font-size:10px;font-weight:900}.hole.left{left:32%;top:15%}.hole.center{left:50%;top:8%}.hole.right{left:68%;top:15%}.hole.active{outline:3px solid #c5f6d6;box-shadow:0 0 0 6px #a2efbf33,inset 0 3px 7px #000}.ball{position:absolute;z-index:3;left:50%;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid #dce8e0;box-shadow:0 2px 6px #0009;transform:translate(-50%,-50%);transition:top .25s,left .25s}.matcaption{text-align:center;color:#c5dfce;font-size:10px;margin-top:7px;letter-spacing:.5px}.targetrow,.distrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.distrow{grid-template-columns:repeat(5,1fr)}.choice{border:1px solid var(--line);background:#15231c;color:var(--txt);border-radius:11px;padding:10px 4px;font-weight:800}.choice span{display:block;font-size:10px;color:var(--muted);font-weight:500}.choice.sel{border:2px solid var(--green);background:#244a35}.distrow .choice{padding:11px 2px}.task{border:1px solid #477656;background:linear-gradient(120deg,#244d35,#172c21);border-radius:14px;padding:13px;margin:12px 0}.tasklabel{font-size:10px;color:#c2e5ce;letter-spacing:1px;font-weight:850}.taskmain{font-size:23px;font-weight:900;letter-spacing:-.5px;margin-top:2px}.tasksub{font-size:11px;color:#c1d9c9;margin-top:3px}.progress{height:9px;background:#0b1511;border-radius:99px;overflow:hidden;margin:8px 0}.progress>div{height:100%;background:linear-gradient(90deg,#55b97d,#a4eabd);width:0;transition:width .2s}.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.outcome{padding:14px 5px;border:1px solid var(--line);border-radius:12px;background:#1c2b24;color:var(--txt);font-weight:850}.outcome.make{background:#205439;border-color:#438a60}.outcome .ico{font-size:17px;margin-right:4px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px}.metric b{font-size:24px;display:block}.metric span{font-size:10px;color:var(--muted)}.barrow{display:grid;grid-template-columns:55px 1fr 43px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.track{height:9px;background:#0b1511;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#4ba875,#9be6b7)}.misslayout{display:grid;grid-template-columns:128px 1fr;gap:13px;align-items:center}.missmap{height:128px;width:128px;border-radius:16px;background:#101d17;border:1px solid var(--line);position:relative;display:grid;place-items:center}.cup{width:42px;height:42px;border-radius:50%;background:#050b08;border:5px solid #3a5546;box-shadow:inset 0 3px 5px #000}.arr{position:absolute;color:var(--gold);font-weight:900;font-size:20px}.up{top:4px;left:55px}.down{bottom:4px;left:55px}.left{left:5px;top:52px}.right{right:5px;top:52px}.missgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.missstat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}.missstat b{display:block;font-size:18px}.missstat span{font-size:10px;color:var(--muted)}.history{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:13px}.history small{display:block;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8fff0;color:#102219;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:850;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}footer{text-align:center;color:#71847a;font-size:10px;padding:12px}
+@media(max-width:520px){.panel{padding:13px}.mat{height:245px}.hole{width:43px;height:43px}.outcomes{grid-template-columns:repeat(2,1fr)}.misslayout{grid-template-columns:112px 1fr}.missmap{width:112px;height:112px}.up,.down{left:48px}.tabs .tab{font-size:12px}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">⛳</div><div><div class="eyebrow">PRACTICE SYSTEM</div><h1>Putting Lab</h1></div></div><span class="pill">V2 · LOCAL SAVE</span></header>
+<nav class="tabs"><button class="tab active" data-tab="practice">Practice</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="history">History</button></nav>
+<section id="practice" class="page">
+ <div class="panel">
+  <div class="row between"><div><h2>Choose your practice mode</h2><p class="sub" style="margin:3px 0 0">Pick a drill, then start. The app guides each putt.</p></div><span class="tag" id="state">NOT STARTED</span></div>
+  <div class="modegrid" style="margin-top:13px"><div class="field"><label for="mode">PRACTICE MODE</label><select id="mode"><option value="free">Free Practice</option><option value="ladder">Distance Ladder</option><option value="clock">Around the Clock</option><option value="pressure">Pressure Test</option><option value="quick">Quick Challenge</option></select></div><button class="btn primary" id="startBtn">▶ Start session</button></div>
+  <div class="mode-desc" id="modeDesc">Choose any of the three holes and any distance from 3 to 7 feet. Change the target or distance whenever you like. Log each putt and keep your own rhythm.</div>
+ </div>
+ <div class="panel hidden" id="activePanel">
+  <div class="row between"><div><h2 id="activeTitle">Your putt</h2><p class="sub" id="activeDesc" style="margin:3px 0 0">Select the target and distance.</p></div><button class="btn ghost small" id="newBtn">＋ New session</button></div>
+  <div class="task"><div class="tasklabel" id="taskLabel">CURRENT PUTT</div><div class="taskmain" id="taskMain">Choose target / distance</div><div class="tasksub" id="taskSub">Select a hole and distance below.</div></div>
+  <div class="matwrap"><div class="mat" id="mat"><button class="hole left" data-hole="left">LEFT</button><button class="hole center" data-hole="center">CENTER</button><button class="hole right" data-hole="right">RIGHT</button><div class="ball" id="ball"></div></div><div class="matcaption">HOLES AT FAR END ↑ &nbsp; · &nbsp; BALL POSITION IS APPROXIMATE</div></div>
+  <div id="manualControls"><div style="margin-top:12px"><div class="row between"><b style="font-size:13px">1. Choose target hole</b><span class="sub" style="margin:0">Left / Center / Right</span></div><div class="targetrow"><button class="choice" data-target="left">LEFT HOLE</button><button class="choice sel" data-target="center">CENTER HOLE</button><button class="choice" data-target="right">RIGHT HOLE</button></div><div class="row between" style="margin-top:13px"><b style="font-size:13px">2. Choose distance</b><span class="sub" style="margin:0">3–7 feet</span></div><div class="distrow">'+''.join([])+'</div></div></div>
+  <div id="guidedControls" class="hidden"><p class="sub" style="margin:12px 0 5px">This drill sets the target and distance for you. Hit the assigned putt, then record the result.</p></div>
+  <div style="margin-top:15px"><div class="row between"><b style="font-size:13px">3. Record result</b><span class="sub" id="puttNum" style="margin:0">0 putts logged</span></div><div class="outcomes" style="margin-top:9px"><button class="outcome make" data-result="Made"><span class="ico">✓</span> MADE</button><button class="outcome" data-result="Short">↓ SHORT</button><button class="outcome" data-result="Long">↑ LONG</button><button class="outcome" data-result="Left">← LEFT</button><button class="outcome" data-result="Right">→ RIGHT</button><button class="outcome" data-result="Other">• OTHER</button></div></div>
+  <div style="margin-top:14px"><div class="row between"><b style="font-size:13px">Session progress</b><span class="sub" id="progressText" style="margin:0">0 putts</span></div><div class="progress"><div id="progressFill"></div></div><div class="metrics"><div class="metric"><b id="count">0</b><span>PUTTS</span></div><div class="metric"><b id="makes">0</b><span>MADE</span></div><div class="metric"><b id="rate">—</b><span>MAKE RATE</span></div></div></div>
+  <div class="row between" style="margin-top:13px"><button class="btn ghost small" id="undoBtn" disabled>↶ Undo last</button><button class="btn primary" id="finishBtn">Finish & save</button></div>
+ </div>
+ <div class="panel hidden" id="completePanel"><h2 id="completeTitle">Drill complete</h2><p class="sub" id="completeSummary"></p><button class="btn primary" id="againBtn">Start another session</button></div>
+</section>
+<section id="analytics" class="page hidden">
+ <div class="panel"><h2>Putting performance</h2><p class="sub">All completed sessions, with make rate by target and distance.</p><div class="metrics"><div class="metric"><b id="aPutts">0</b><span>TOTAL PUTTS</span></div><div class="metric"><b id="aMakes">0</b><span>MADE</span></div><div class="metric"><b id="aRate">—</b><span>MAKE RATE</span></div></div></div>
+ <div class="panel"><h2>Make rate by distance</h2><div id="distanceBars"></div></div>
+ <div class="panel"><h2>Make rate by target</h2><div id="targetBars"></div></div>
+ <div class="panel"><h2>Miss map</h2><p class="sub">Count and share of missed putts in each direction.</p><div id="missProfile"></div></div>
+</section>
+<section id="history" class="page hidden"><div class="panel"><div class="row between"><div><h2>Session history</h2><p class="sub" style="margin:3px 0 0">Completed sessions stored in this browser.</p></div><button class="btn small" id="csvBtn">Export CSV</button></div><div id="historyList" style="margin-top:8px"></div><div class="row" style="margin-top:14px"><button class="btn small" id="backupBtn">Backup JSON</button><label class="btn ghost small" style="margin:0">Restore JSON<input id="restore" type="file" accept=".json" hidden></label></div></div></section>
+<footer>PUTTING LAB · V2 · DATA SAVED IN THIS BROWSER</footer></div><div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='puttingLabV2';
+let db=load(),session=null,mode='free',target='center',distance=5,sequence=[],step=0;
+const descriptions={
+ free:'Choose any of the three holes and any distance from 3 to 7 feet. Change the target or distance whenever you like. Log each putt and keep your own rhythm.',
+ ladder:'Distance Ladder: work through 3, 4, 5, 6 and 7 feet. At each distance, putt once to the left, center and right holes. That is 15 putts total. The app advances automatically.',
+ clock:'Around the Clock: make one attempt at every target/distance combination in a randomized order. 15 putts total, covering all three holes and all five distances.',
+ pressure:'Pressure Test: a 9-putt test with three attempts to each hole. Distances vary from 3 to 7 feet. Try to make at least 6 of 9.',
+ quick:'Quick Challenge: a short randomized 9-putt test. Each hole appears three times, with distances randomly selected from 3 to 7 feet. Beat your previous score.'
+};
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.sessions)?x:{sessions:[]}}catch(e){return{sessions:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1500)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeSequence(m){
+ let holes=['left','center','right'],a=[];
+ if(m==='ladder'){[3,4,5,6,7].forEach(d=>holes.forEach(h=>a.push({target:h,distance:d})));return a}
+ if(m==='clock'){holes.forEach(h=>[3,4,5,6,7].forEach(d=>a.push({target:h,distance:d})));return shuffle(a)}
+ let hs=shuffle([...holes,...holes,...holes]);return hs.map(h=>({target:h,distance:3+Math.floor(Math.random()*5)}))
+}
+function setTab(name){$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==name));if(name==='analytics')renderAnalytics();if(name==='history')renderHistory()}
+$$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('#mode').onchange=()=>{$('#modeDesc').textContent=descriptions[$('#mode').value]};
+function updateMat(){
+ $$('.hole').forEach(b=>b.classList.toggle('active',b.dataset.hole===target));
+ let top=16+(distance/8)*69;$('#ball').style.top=top+'%';
+ let x=target==='left'?32:target==='right'?68:50;$('#ball').style.left=x+'%';
+}
+function updateTask(){
+ $('#taskMain').textContent='Target: '+cap(target)+' / Distance: '+distance+'′';
+ $('#taskSub').textContent=mode==='free'?'Your choice — change either selection for the next putt.':'Putt '+Math.min(step+1,sequence.length)+' of '+sequence.length;
+ updateMat();syncChoices();
+}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function syncChoices(){$$('[data-target]').forEach(b=>b.classList.toggle('sel',b.dataset.target===target));$$('[data-distance]').forEach(b=>b.classList.toggle('sel',Number(b.dataset.distance)===distance))}
+function start(){
+ if(session&&session.putts.length){if(!confirm('Save the current session and start a new one?'))return;finish(false)}
+ mode=$('#mode').value;session={date:new Date().toISOString(),mode:label(mode),putts:[]};step=0;
+ sequence=mode==='free'?[]:makeSequence(mode);
+ $('#activePanel').classList.remove('hidden');$('#completePanel').classList.add('hidden');$('#activeTitle').textContent=label(mode);$('#activeDesc').textContent=descriptions[mode];
+ $('#manualControls').classList.toggle('hidden',mode!=='free');$('#guidedControls').classList.toggle('hidden',mode==='free');
+ $('#state').textContent='SESSION ACTIVE';$('#finishBtn').disabled=false;
+ if(mode==='free'){target='center';distance=5;$('#taskLabel').textContent='YOUR NEXT PUTT';$('#taskSub').textContent='Choose a hole and distance below.';updateTask()}
+ else{target=sequence[0].target;distance=sequence[0].distance;$('#taskLabel').textContent='DRILL ASSIGNMENT';updateTask()}
+ renderProgress();toast(label(mode)+' started');
+}
+function label(m){return ({free:'Free Practice',ladder:'Distance Ladder',clock:'Around the Clock',pressure:'Pressure Test',quick:'Quick Challenge'})[m]}
+$$('[data-target]').forEach(b=>b.onclick=()=>{if(mode!=='free'||!session)return;target=b.dataset.target;updateTask()});
+$$('[data-distance]').forEach(b=>b.onclick=()=>{if(mode!=='free'||!session)return;distance=Number(b.dataset.distance);updateTask()});
+function log(result){
+ if(!session){toast('Start a session first');return}
+ if(mode!=='free'&&step>=sequence.length){toast('Drill complete');return}
+ session.putts.push({time:new Date().toISOString(),target,distance,result});
+ if(mode!=='free'){step++;if(step<sequence.length){target=sequence[step].target;distance=sequence[step].distance;updateTask()}else{$('#taskMain').textContent='Drill complete';$('#taskSub').textContent='All assigned putts recorded. Finish and save your session.';$('#taskLabel').textContent='COMPLETED';}}
+ else{$('#taskSub').textContent='Logged '+cap(target)+' hole at '+distance+' feet. Choose the next putt.'}
+ renderProgress();if(mode!=='free'&&step===sequence.length)toast('Drill complete — finish and save');
+}
+$$('[data-result]').forEach(b=>b.onclick=()=>log(b.dataset.result));
+function renderProgress(){if(!session)return;let p=session.putts,n=p.length,m=p.filter(x=>x.result==='Made').length,goal=mode==='free'?0:sequence.length;$('#count').textContent=n;$('#makes').textContent=m;$('#rate').textContent=n?Math.round(m/n*100)+'%':'—';$('#puttNum').textContent=n+' putts logged';$('#progressText').textContent=goal?n+' / '+goal+' putts':n+' putts logged';$('#progressFill').style.width=goal?Math.min(100,n/goal*100)+'%':'0%';$('#undoBtn').disabled=!n}
+$('#undoBtn').onclick=()=>{if(!session||!session.putts.length)return;session.putts.pop();if(mode!=='free')step=Math.max(0,step-1);if(mode!=='free'&&sequence[step]){target=sequence[step].target;distance=sequence[step].distance;$('#taskLabel').textContent='DRILL ASSIGNMENT';updateTask()}renderProgress();toast('Last putt removed')};
+function finish(showToast=true){
+ if(!session||!session.putts.length){toast('No putts to save');return false}
+ let p=session.putts,m=p.filter(x=>x.result==='Made').length;session.makes=m;session.id=Date.now();db.sessions.unshift(session);save();let summary=`${m} of ${p.length} made (${Math.round(m/p.length*100)}%).`;
+ let title=label(mode)+' complete';session=null;$('#activePanel').classList.add('hidden');$('#completePanel').classList.remove('hidden');$('#completeTitle').textContent=title;$('#completeSummary').textContent=summary+' Session saved to your history.';$('#state').textContent='SAVED';if(showToast)toast('Session saved');return true
+}
+$('#finishBtn').onclick=()=>finish();
+$('#startBtn').onclick=start;$('#newBtn').onclick=()=>{if(!session){start();return}if(session.putts.length&&!confirm('Save this session and start another?'))return;if(session.putts.length)finish(false);else session=null;start()};
+$('#againBtn').onclick=()=>{setTab('practice');start()};
+function all(){return db.sessions.flatMap(s=>s.putts)}
+function bars(items,keyFn){return items.map(([name,a])=>{let m=a.filter(x=>x.result==='Made').length,v=a.length?m/a.length*100:0;return `<div class="barrow"><b>${name}</b><div class="track"><div class="fill" style="width:${v}%"></div></div><span>${a.length?Math.round(v)+'%':'—'}</span></div><div class="sub" style="margin:-5px 0 8px 63px">${a.length} putts</div>`}).join('')}
+function renderAnalytics(){
+ let p=all(),m=p.filter(x=>x.result==='Made').length;$('#aPutts').textContent=p.length;$('#aMakes').textContent=m;$('#aRate').textContent=p.length?Math.round(m/p.length*100)+'%':'—';
+ $('#distanceBars').innerHTML=bars([3,4,5,6,7].map(d=>[d+' ft',p.filter(x=>x.distance===d)]));
+ $('#targetBars').innerHTML=bars(['left','center','right'].map(h=>[cap(h),p.filter(x=>x.target===h)]));
+ let misses=p.filter(x=>x.result!=='Made'),c={Short:0,Long:0,Left:0,Right:0,Other:0};misses.forEach(x=>c[x.result]=(c[x.result]||0)+1);let n=misses.length;
+ $('#missProfile').innerHTML=n?`<div class="misslayout"><div class="missmap"><span class="arr up">↑</span><span class="arr down">↓</span><span class="arr left">←</span><span class="arr right">→</span><div class="cup"></div></div><div><div class="missgrid">${['Short','Long','Left','Right'].map(k=>`<div class="missstat"><b>${c[k]} <small style="font-size:11px;color:var(--muted)">${Math.round(c[k]/n*100)}%</small></b><span>${k}</span></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">${n} total misses · ${c.Other} other</p></div></div>`:'<p class="sub">Log some missed putts to build your miss map.</p>';
+}
+function renderHistory(){$('#historyList').innerHTML=db.sessions.length?db.sessions.map(s=>`<div class="history"><div><b>${new Date(s.date).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}</b><small>${s.mode} · ${s.putts.length} putts</small></div><div style="text-align:right"><b>${s.makes}/${s.putts.length} · ${s.putts.length?Math.round(s.makes/s.putts.length*100):0}%</b></div></div>`).join(''):'<p class="sub">No saved sessions yet.</p>'}
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('#csvBtn').onclick=()=>{let rows=[['session_date','mode','putt_number','putt_time','target','distance_ft','result']];db.sessions.forEach(s=>s.putts.forEach((p,i)=>rows.push([s.date,s.mode,i+1,p.time,p.target,p.distance,p.result])));download('putting-lab.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+$('#backupBtn').onclick=()=>download('putting-lab-backup.json',JSON.stringify(db,null,2),'application/json');
+$('#restore').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.sessions))throw Error();db=d;save();renderHistory();toast('Backup restored')}catch(x){toast('Invalid backup file')}e.target.value=''};
+function capInit(){target='center';distance=5;updateMat()}
+function initDistanceChoices(){let wrap=$('.distrow');wrap.innerHTML=[3,4,5,6,7].map(d=>`<button class="choice${d===5?' sel':''}" data-distance="${d}">${d}′</button>`).join('');$$('[data-distance]').forEach(b=>b.onclick=()=>{if(mode==='free'&&session){distance=Number(b.dataset.distance);updateTask()}})}
+initDistanceChoices();capInit();renderAnalytics();renderHistory();
+})();
+</script></body></html>
